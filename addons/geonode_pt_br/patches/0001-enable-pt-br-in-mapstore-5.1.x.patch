@@ -1,0 +1,11 @@
+diff --git a/geonode/settings.py b/geonode/settings.py
+--- a/geonode/settings.py
++++ b/geonode/settings.py
+@@ -1428,6 +1428,7 @@ if "geonode_mapstore_client" in INSTALLED_APPS:
+         ("de-de", "Deutsch"),
+         ("en-us", "English"),
+         ("es-es", "Español"),
++        ("pt-br", "Português (Brasil)"),
+         ("fr-fr", "Français"),
+         ("it-it", "Italiano"),
+     )

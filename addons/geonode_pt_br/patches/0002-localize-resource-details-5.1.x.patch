@@ -1,0 +1,133 @@
+diff --git a/geonode_mapstore_client/client/js/plugins/ResourceDetails/containers/DetailsPanel.jsx b/geonode_mapstore_client/client/js/plugins/ResourceDetails/containers/DetailsPanel.jsx
+index d141067..499169a 100644
+--- a/geonode_mapstore_client/client/js/plugins/ResourceDetails/containers/DetailsPanel.jsx
++++ b/geonode_mapstore_client/client/js/plugins/ResourceDetails/containers/DetailsPanel.jsx
+@@ -44,15 +44,29 @@ import { getMessageById } from '@mapstore/framework/utils/LocaleUtils';
+ import { setDetailPanelTab } from '@mapstore/framework/plugins/ResourcesCatalog/actions/resources';
+ const DetailsInfo = withScrollableTabs(DetailsInfoComp);
+ 
++const DEFAULT_RESOURCE_VALUE_MESSAGE_IDS = {
++    'No abstract provided': 'gnviewer.noAbstractProvided',
++    'No information provided': 'gnviewer.noInformationProvided'
++};
++
++const localizeDefaultResourceValue = (value, messages) => {
++    const messageId = DEFAULT_RESOURCE_VALUE_MESSAGE_IDS[value];
++    return messageId ? getMessageById(messages, messageId) : value;
++};
++
+ const transformValue = (obj, messages) => {
+     if (Array.isArray(obj)) {
+         return obj.map(item => transformValue(item, messages));
+     }
+     if (obj && typeof obj === 'object') {
+-        const { valueId, items, ...rest } = obj;
++        const { value, valueId, items, ...rest } = obj;
+         return {
+             ...rest,
+-            ...(valueId ? { value: getMessageById(messages, valueId) } : {}),
++            ...(valueId
++                ? { value: getMessageById(messages, valueId) }
++                : Object.prototype.hasOwnProperty.call(obj, 'value')
++                    ? { value: localizeDefaultResourceValue(value, messages) }
++                    : {}),
+             ...(items ? { items: transformValue(items, messages) } : {})
+         };
+     }
+@@ -132,8 +146,10 @@ function DetailsPanel({
+                     <Message msgId="gnviewer.resourceOrigin.a" />
+                     {' '}
+                     {enableFilters ? <ALink href={handleFormatHref({ query: { 'f': resource.resource_type } })}>
+-                        {resource.resource_type}
+-                    </ALink> : <Text component="span" strong>{resource.resource_type}</Text>}
++                        <Message msgId={`gnviewer.${resource.resource_type}`} />
++                    </ALink> : <Text component="span" strong>
++                        <Message msgId={`gnviewer.${resource.resource_type}`} />
++                    </Text>}
+                     {' '}
+                     <Message msgId="gnviewer.resourceOrigin.from" />
+                     {' '}
+@@ -144,10 +160,15 @@ function DetailsPanel({
+                     {enableFilters ? <ALink href={handleFormatHref({ query: { 'filter{owner.pk.in}': `${resource?.owner?.pk}` } })}>
+                         {resource?.owner?.username}
+                     </ALink> : <Text component="span" strong>{resource?.owner?.username}</Text>}
+-                    {(resource?.date_type && resource?.date) ? <>{' '}/{' '}{moment(resource.date).format('MMMM Do YYYY')}</> : null}
++                    {(resource?.date_type && resource?.date) ? <>{' '}/{' '}{moment(resource.date).format('DD [de] MMMM [de] YYYY')}</> : null}
+                 </Text>
+                 {resource?.abstract
+-                    ? <Text classNames={['_padding-sm']} dangerouslySetInnerHTML={{ __html: resource?.abstract }} />
++                    ? <Text
++                        classNames={['_padding-sm']}
++                        dangerouslySetInnerHTML={{
++                            __html: localizeDefaultResourceValue(resource.abstract, context?.messages)
++                        }}
++                    />
+                     : null}
+                 {enablePreview ? <DetailsPreview
+                     resource={resource}
+diff --git a/geonode_mapstore_client/static/mapstore/gn-translations/data.pt-BR.json b/geonode_mapstore_client/static/mapstore/gn-translations/data.pt-BR.json
+index a80da2e..23a3a41 100644
+--- a/geonode_mapstore_client/static/mapstore/gn-translations/data.pt-BR.json
++++ b/geonode_mapstore_client/static/mapstore/gn-translations/data.pt-BR.json
+@@ -112,8 +112,8 @@
+             "addRemoteService": "Adicionar serviço remoto",
+             "exploreMaps": "Explorar mapas",
+             "createMap": "Criar mapa",
+             "dashboard": "Painel",
+-            "dashboards": "Painéis",
++            "dashboards": "Painéis Estatísticos",
+             "apps": "Apps",
+             "createApp": "Criar app",
+             "announcements": "Anúncios",
+@@ -187,6 +187,15 @@
+             "thumbnailsaved": "Miniatura salva",
+             "thumbnailnotsaved": "Erro: Miniatura não foi salva",
+             "info": "Info",
++            "data": "Dados",
++            "dataset": "conjunto de dados",
++            "document": "documento",
++            "map": "mapa",
++            "geostory": "GeoStory",
++            "dashboard": "painel",
++            "mapviewer": "visualizador de mapa",
++            "noAbstractProvided": "Resumo não fornecido",
++            "noInformationProvided": "Nenhuma informação fornecida",
+             "attributeName": "Nome do atributo",
+             "label": "Rótulo",
+             "description": "Descrição",
+@@ -271,8 +280,8 @@
+             "addMainFiles": "Adicionar arquivos principais",
+             "cancelUpload": "Cancelar Upload",
+             "resourceOrigin": {
+-                "a": "a",
+-                "from": "from"
++                "a": "um",
++                "from": "de"
+             },
+             "syncSuccessdashboardTitle": "Painel sincronizado com sucesso",
+             "styleEditorCloseTitle": "Alterações pendentes",
+@@ -402,7 +411,7 @@
+                     }
+                 }
+             },
+-            "allResources": "Todos os recursos",
++            "allResources": "Todos os Recursos",
+             "assets": "Ativos",
+             "settings": "Configurações",
+             "resourceManagement": "Gerenciamento de recursos",
+@@ -415,6 +424,15 @@
+             "uploadCreated": "Criado em",
+             "replaceDataset": "Substituir conjunto de dados",
+             "replaceDatasetTitle": "Substituir conjunto de dados",
++            "updateDataset": "Atualizar conjunto de dados",
++            "updateDatasetTitle": "Atualizar conjunto de dados",
++            "layerSettings": {
++                "title": "Configurações da camada do mapa",
++                "updateSuccess": "Configurações da camada do mapa atualizadas",
++                "updateError": "Erro ao atualizar as configurações da camada do mapa"
++            },
++            "columnTitle": "Título",
++            "columnOwner": "Proprietário",
+             "updateBoundingBox": "Atualizar bounding box",
+             "updateBoundingBoxSuccess": "Bounding box atualizada com sucesso",
+             "updateBoundingBoxError": "Erro ao atualizar bounding box",
