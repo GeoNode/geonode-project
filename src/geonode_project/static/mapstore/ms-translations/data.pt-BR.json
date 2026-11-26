@@ -3078,7 +3078,7 @@
       "duplicateSection": "Duplicar seção",
       "copyOfPrefix": "Copia de",
       "emptyTitle": "Esta história está vazia",
-      "emptyDescription": "Comece a criar uma geohistória incrível adicionando novo conteúdo",
+      "emptyDescription": "Comece a criar um Mapa Narrativo incrível adicionando novo conteúdo",
       "closeFullscreenMap": "Fechar mapa em tela cheia",
       "showFullscreenMap": "Mostrar mapa em tela cheia",
       "carouselAddTitle": "Adicionar nova miniatura de cartão",
@@ -3196,17 +3196,17 @@
         "note": "Os dados no arquivo importado substituirão os dados na geohistória atual"
       },
       "exportDialog": {
-        "heading": "Exportar geohistória como um arquivo .json"
+        "heading": "Exportar Mapa Narrativo como um arquivo .json"
       },
       "errors": {
         "loading": {
-          "notFound": "Geohistória não encontrada",
+          "notFound": "Mapa Narrativo não encontrado",
           "title": "Erro",
           "unknownError": "Erro desconhecido",
           "pleaseLogin": "Por favor, faça login",
           "notAccessible": "Esta história não é acessível",
           "geostoryNotAccessible": "Você não tem permissão para acessar esta história. Por favor, entre em contato com o proprietário do recurso",
-          "geostoryDoesNotExist": "Esta história não existe",
+          "geostoryDoesNotExist": "Este Mapa Narrativo não existe",
           "video": "Desculpe! Ocorreu um erro, por favor tente novamente mais tarde."
         }
       },
@@ -3244,10 +3244,10 @@
       }
     },
     "geostoryEmbedded": {
-      "loadingSpinner": "Carregando História",
+      "loadingSpinner": "Carregando Mapa Narrativo",
       "errors": {
         "loading": {
-          "notFound": "Geohistória não encontrada",
+          "notFound": "História não encontrada",
           "title": "Erro",
           "unknownError": "Erro desconhecido",
           "notAccessible": "Esta história não é acessível",
@@ -4160,8 +4160,8 @@
         }
       },
       "geostoryIntro": {
-        "title": "Tutorial de História",
-        "text": "<p>Visão geral das funcionalidades da história</p><p> Explore o guia do usuário relacionado <a target='_blank' href='https://mapstore.readthedocs.io/en/latest/user-guide/exploring-stories/'>aqui</a>"
+        "title": "Tutorial de Mapa Narrativo",
+        "text": "<p>Visão geral das funcionalidades do Mapa Narrativo</p><p> Explore o guia do usuário relacionado <a target='_blank' href='https://mapstore.readthedocs.io/en/latest/user-guide/exploring-stories/'>aqui</a>"
       },
       "geostoryViewHeader": {
         "title": "Cabeçalho",
@@ -4172,19 +4172,19 @@
         "text": "Aqui você pode encontrar itens presentes na história que pode usar para navegar/pular para. Também mostra a posição atual na história"
       },
       "geostoryViewNavTitle": {
-        "title": "Título da História",
-        "text": "Aqui você pode ver o título da história"
+        "title": "Título do Mapa Narrativo",
+        "text": "Aqui você pode ver o título do Mapa Narrativo"
       },
       "geostoryViewNavLogo": {
-        "title": "Logo da História",
-        "text": "Aqui você pode ver o logo da história"
+        "title": "Logo do Mapa Narrativo",
+        "text": "Aqui você pode ver o logo do Mapa Narrativo"
       },
       "geostoryViewContent": {
-        "title": "Conteúdo da História",
+        "title": "Conteúdo do Mapa Narrativo",
         "text": "Este será o conteúdo da história"
       },
       "geostoryViewEditButton": {
-        "title": "Editar História",
+        "title": "Editar Mapa Narrativo",
         "text": "Ao clicar aqui você pode editar o conteúdo e as configurações da história"
       },
       "geostoryEditSidebar": {
@@ -4196,11 +4196,11 @@
         "text": "<p>Da esquerda para a direita:</p><ul><li>Excluir uma seção selecionada</li><li>Ir para o modo de visualização</li><li>Editar configurações</li><li>Recolher/expandir tudo</li></ul>"
       },
       "geostoryEditSidebarSettings": {
-        "title": "Configurações da História",
-        "text": "<p>Aqui você pode:</p><ul><li>Mostrar/ocultar/editar o título da história</li><li>Editar o tema da história</li><li>Mostrar/ocultar/editar o logo da história</li><li>Personalizar a barra de navegação no modo de visualização</li></ul><p> Para mais informações, consulte o guia do usuário relacionado <a target='_blank' href='https://mapstore.readthedocs.io/en/latest/user-guide/story-setting/'>aqui</a>"
+        "title": "Configurações do Mapa Narrativo",
+        "text": "<p>Aqui você pode:</p><ul><li>Mostrar/ocultar/editar o título do Mapa Narrativo</li><li>Editar o tema do Mapa Narrativo</li><li>Mostrar/ocultar/editar o logo do Mapa Narrativo</li><li>Personalizar a barra de navegação no modo de visualização</li></ul><p> Para mais informações, consulte o guia do usuário relacionado <a target='_blank' href='https://mapstore.readthedocs.io/en/latest/user-guide/story-setting/'>aqui</a>"
       },
       "geostoryEditContainer": {
-        "title": "Conteúdo da História",
+        "title": "Conteúdo do Mapa Narrativo",
         "text": "<p>Aqui você pode ver o conteúdo da história, editá-lo adicionando ou removendo seções, parágrafos etc.</p><p>Cada barra de ferramentas permite manipular o conteúdo da história, por exemplo:</p><img src='data:image/png;base64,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'/><ul><li>alterar fonte de mídia</li><li>fazer a seção se adaptar à altura do conteúdo ou se ajustar à visualização verticalmente</li><li>fazer o plano de fundo cobrir ou não o espaço do container</li><li>alterar tamanho</li><li>alinhar o container (disponível se o tamanho não for completo)</li><li>alterar tema</li></ul><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAgCAYAAAB3j6rJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsIAAA7CARUoSoAAAAASdEVYdFNvZnR3YXJlAEdyZWVuc2hvdF5VCAUAAAIwSURBVFhHY/wPBAyDADBB6QEHow5BB1R3yIWX7xiOP30N5REPqJJY/wKN2HLnCYMwBztD+YGzYLF+F1OGV19/MHgqSzMwMzKCxfABqjjk4ccvDJ6r9jLc+/AZKgIBSgK8DNvDnBnk+XmgIrgBVaKGg4WZgYuVmYGfnZWh39mUYbanJYMQJzsDEzAgWJiIs4KgKlCwf/z5G8rDBM++fGOwWbKD4crrDwzOCpIMGYbqDLE6ygzO8hIMd95/ZnBYthOshhAg6JCXX78zmCzYwiA/bS1D3OYjDPsfvmD49vsPw4ZbjxjqDl1gYGdmZljgbc0gxs3BcPr5W4bzr94xXHvzgeHci3dgMZCcODcn1DTcgOioATlo1Y0HDPMu3Wa4ArQofcdxhp5TVxmmnrvBoC7ExyABtOzxp68MVou2MRjN38JwF5heQGIgOWISK0Vp5B8w2q69+cjAycrC4KMsw9BsZ8ggw8sFxiC2jYwYAwszldIIIbD59mOGiWeuM1Rb6zGUmmsDsQ5Dg40BmN0HTLgC7GxQlfgBxQ4BJeb5l+4w3H73CewgN0UpBmtgSIDYn37hTuTogGKHIANQAtacvQGMQWxSAFUdQgkYdQg6GDoOYQOWnLJ83DgLJS5gGWIkLgSsZ9iAtDDR2RUdEF37/vr7j+HG24/gElNfTJDhyONX4LpFioeLAd2NL4ClMKjuAWVjTmCFSAwYbTyjg1GHoINRh6CDUYegg1GHoINB4hAGBgDB977viofL1wAAAABJRU5ErkJggg=='/><p>este ícone permitirá editar o mapa relacionado</p><img src=''/><b>Dica: </b>Cada ferramenta tem uma dica de ferramenta, passe o mouse sobre ela para ver mais"
       },
       "geostoryEditAddbar": {
@@ -4511,7 +4511,7 @@
       "addResource": "Adicionar Recurso",
       "createMap": "Criar mapa",
       "createDashboard": "Criar painel",
-      "createGeoStory": "Criar geostory",
+      "createGeoStory": "Criar mapa narrativo",
       "createContext": "Criar contexto",
       "createMapFromContext": "Criar mapa a partir deste contexto",
       "editResourceProperties": "Editar propriedades",

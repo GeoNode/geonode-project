@@ -12,10 +12,10 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-SETTINGS_FILE = PROJECT_ROOT / "src" / "ide_lageamb" / "settings.py"
+SETTINGS_FILE = PROJECT_ROOT / "src" / "geonode_project" / "settings.py"
 ENV_FILE = PROJECT_ROOT / ".env"
 TARGET_LOCALE = (
-    PROJECT_ROOT / "src" / "ide_lageamb" / "locale" / "pt_BR" / "LC_MESSAGES"
+    PROJECT_ROOT / "src" / "geonode_project" / "locale" / "pt_BR" / "LC_MESSAGES"
 )
 DEFAULT_SOURCE = (
     PROJECT_ROOT
@@ -128,7 +128,7 @@ def validate_assets() -> None:
             if not path.is_file() or path.stat().st_size == 0:
                 raise RuntimeError(f"Catálogo ausente ou vazio: {path}")
     for root in (
-        PROJECT_ROOT / "src" / "ide_lageamb" / "static" / "mapstore",
+        PROJECT_ROOT / "src" / "geonode_project" / "static" / "mapstore",
         PROJECT_ROOT / "addons" / "geonode_pt_br" / "mapstore" / "static" / "mapstore",
     ):
         for catalog in ("gn-translations", "ms-translations"):

@@ -1,14 +1,14 @@
-#version: '3.9'
+name: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME:-geonode}}
 
 # Common Django template for GeoNode and Celery services below
 x-common-django:
   &default-common-django
-  image: ${COMPOSE_PROJECT_NAME}/geonode:${GEONODE_BASE_IMAGE_VERSION}
+  image: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}/geonode:${GEONODE_BASE_IMAGE_VERSION}
   restart: unless-stopped
   env_file:
     - .env
   volumes:
-    # - './src:/usr/src/ide_lageamb'
+    # - './src:/usr/src/geonode-project'
     - statics:/mnt/volumes/statics
     - geoserver-data-dir:/geoserver_data/data
     - backup-restore:/backup_restore
@@ -26,7 +26,7 @@ services:
     build:
       context: ./
       dockerfile: Dockerfile
-    container_name: django4${COMPOSE_PROJECT_NAME}
+    container_name: django4${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}
     healthcheck:
       test: "curl -m 10 --fail --silent --write-out 'HTTP CODE : %{http_code}\n' --output /dev/null http://django:8000/"
       start_period: 60s
@@ -34,33 +34,35 @@ services:
       timeout: 10s
       retries: 2
     environment:
-      - IS_CELERY=False
+      IS_CELERY: "False"
+      PROJECT_NAME: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}
     ports:
       - "8000:8000"
-    entrypoint: ["/usr/src/ide_lageamb/entrypoint.sh"]
-    command: "uwsgi --ini /usr/src/ide_lageamb/uwsgi.ini"
+    entrypoint: ["/usr/src/geonode-project/entrypoint.sh"]
+    command: "uwsgi --ini /usr/src/geonode-project/uwsgi.ini"
 
   # Celery worker that executes celery tasks created by Django.
   celery:
     << : *default-common-django
-    container_name: celery4${COMPOSE_PROJECT_NAME}
+    container_name: celery4${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}
     depends_on:
       django:
         condition: service_healthy
     environment:
-      - IS_CELERY=True
-    entrypoint: ["/usr/src/ide_lageamb/entrypoint.sh"]
+      IS_CELERY: "True"
+      PROJECT_NAME: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}
+    entrypoint: ["/usr/src/geonode-project/entrypoint.sh"]
     command: "celery-cmd"
 
   # Nginx is serving django static and media files and proxies to django and geonode
   geonode:
-    image: ${COMPOSE_PROJECT_NAME}/nginx:${NGINX_BASE_IMAGE_VERSION}
+    image: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}/nginx:${NGINX_BASE_IMAGE_VERSION}
     build:
       context: ./docker/nginx
       dockerfile: Dockerfile
       args:
         - BASE_IMAGE_VERSION=${NGINX_BASE_IMAGE_VERSION}
-    container_name: nginx4${COMPOSE_PROJECT_NAME}
+    container_name: nginx4${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}
     env_file:
       - .env
     environment:
@@ -77,7 +79,7 @@ services:
   # memcached service
   memcached:
     image: memcached:alpine
-    container_name: memcached4${COMPOSE_PROJECT_NAME}
+    container_name: memcached4${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}
     command: memcached ${MEMCACHED_OPTIONS}
     restart: unless-stopped
     healthcheck:
@@ -89,13 +91,14 @@ services:
 
   # Gets and installs letsencrypt certificates
   letsencrypt:
-    image: ${COMPOSE_PROJECT_NAME}/letsencrypt:${LETSENCRYPT_BASE_IMAGE_VERSION}
+    profiles: ["https"]
+    image: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}/letsencrypt:${LETSENCRYPT_BASE_IMAGE_VERSION}
     build:
       context: ./docker/letsencrypt
       dockerfile: Dockerfile
       args:
         - BASE_IMAGE_VERSION=${LETSENCRYPT_BASE_IMAGE_VERSION}
-    container_name: letsencrypt4${COMPOSE_PROJECT_NAME}
+    container_name: letsencrypt4${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}
     env_file:
       - .env
     volumes:
@@ -104,13 +107,13 @@ services:
 
   # Geoserver backend
   geoserver:
-    image: ${COMPOSE_PROJECT_NAME}/geoserver:${GEOSERVER_BASE_IMAGE_VERSION}
+    image: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}/geoserver:${GEOSERVER_BASE_IMAGE_VERSION}
     build:
       context: ./docker/geoserver
       dockerfile: Dockerfile
       args:
         - BASE_IMAGE_VERSION=${GEOSERVER_BASE_IMAGE_VERSION}
-    container_name: geoserver4${COMPOSE_PROJECT_NAME}
+    container_name: geoserver4${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}
     healthcheck:
       test: "curl -m 10 --fail --silent --write-out 'HTTP CODE : %{http_code}\n' --output /dev/null http://geoserver:8080/geoserver/ows"
       start_period: 60s
@@ -135,13 +138,13 @@ services:
         condition: service_healthy
 
   data-dir-conf:
-    image: ${COMPOSE_PROJECT_NAME}/geoserver_data:${GEOSERVER_DATA_BASE_IMAGE_VERSION}
+    image: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}/geoserver_data:${GEOSERVER_DATA_BASE_IMAGE_VERSION}
     build:
       context: ./docker/geoserver_data
       dockerfile: Dockerfile
       args:
         - BASE_IMAGE_VERSION=${GEOSERVER_DATA_BASE_IMAGE_VERSION}
-    container_name: gsconf4${COMPOSE_PROJECT_NAME}
+    container_name: gsconf4${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}
     entrypoint: sleep infinity
     volumes:
       - geoserver-data-dir:/geoserver_data/data
@@ -151,14 +154,14 @@ services:
 
   # PostGIS database.
   db:
-    image: ${COMPOSE_PROJECT_NAME}/postgis:${POSTGRES_BASE_IMAGE_VERSION}
+    image: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}/postgis:${POSTGRES_BASE_IMAGE_VERSION}
     build:
       context: ./docker/postgresql
       dockerfile: Dockerfile
       args:
         - BASE_IMAGE_VERSION=${POSTGRES_BASE_IMAGE_VERSION}
     command: postgres -c "max_connections=${POSTGRESQL_MAX_CONNECTIONS}"
-    container_name: db4${COMPOSE_PROJECT_NAME}
+    container_name: db4${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}
     env_file:
       - .env
     volumes:
@@ -174,29 +177,29 @@ services:
   # Vanilla Redis service. This is needed by celery
   redis:
     image: redis:7-alpine
-    container_name: redis4${COMPOSE_PROJECT_NAME}
+    container_name: redis4${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}
     volumes:
       - redisdata:/data
     restart: unless-stopped
 
 volumes:
   statics:
-    name: ${COMPOSE_PROJECT_NAME}-statics
+    name: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}-statics
   nginx-confd:
-    name: ${COMPOSE_PROJECT_NAME}-nginxconfd
+    name: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}-nginxconfd
   nginx-certificates:
-    name: ${COMPOSE_PROJECT_NAME}-nginxcerts
+    name: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}-nginxcerts
   geoserver-data-dir:
-    name: ${COMPOSE_PROJECT_NAME}-gsdatadir
+    name: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}-gsdatadir
   dbdata:
-    name: ${COMPOSE_PROJECT_NAME}-dbdata
+    name: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}-dbdata
   dbbackups:
-    name: ${COMPOSE_PROJECT_NAME}-dbbackups
+    name: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}-dbbackups
   backup-restore:
-    name: ${COMPOSE_PROJECT_NAME}-backup-restore
+    name: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}-backup-restore
   data:
-    name: ${COMPOSE_PROJECT_NAME}-data
+    name: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}-data
   tmp:
-    name: ${COMPOSE_PROJECT_NAME}-tmp
+    name: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}-tmp
   redisdata:
-    name: ${COMPOSE_PROJECT_NAME}-redisdata
+    name: ${PROJECT_NAME:-${COMPOSE_PROJECT_NAME}}-redisdata

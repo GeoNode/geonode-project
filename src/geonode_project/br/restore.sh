@@ -1,7 +1,7 @@
 #!/bin/sh
 # ##########################################################
 # Run a restore
-#  SOURCE_URL=$SOURCE_URL TARGET_URL=$TARGET_URL ./ide_lageamb/br/restore.sh $BKP_FOLDER_NAME
+#  SOURCE_URL=$SOURCE_URL TARGET_URL=$TARGET_URL ./geonode_project/br/restore.sh $BKP_FOLDER_NAME
 #   - BKP_FOLDER_NAME:
 #     Default value = backup_restore
 #     Shared Backup Folder name.
@@ -14,14 +14,14 @@
 #     Target Server URL, the one which must be synched.
 #
 # e.g.:
-#  docker exec -it django4ide_lageamb sh -c 'SOURCE_URL=$SOURCE_URL TARGET_URL=$TARGET_URL ./ide_lageamb/br/restore.sh $BKP_FOLDER_NAME'
+#  docker compose exec django sh geonode_project/br/restore.sh
 # ##########################################################
 
 # Exit script in case of error
 set -e
 
 echo "-----------------------------------------------------"
-echo "STARTING ide_lageamb RESTORE $(date)"
+echo "STARTING ${PROJECT_NAME:-geonode} RESTORE $(date)"
 echo "-----------------------------------------------------"
 
 if [ "$1" != "" ]; then
@@ -41,7 +41,8 @@ else
     echo "$SOURCE_URL --> $TARGET_URL"
 fi
 
-cd /usr/src/ide_lageamb/
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+cd "$SCRIPT_DIR/../.."
 
 echo "-----------------------------------------------------"
 echo " 1. BACKUP $TARGET_URL"
@@ -49,7 +50,7 @@ echo "-----------------------------------------------------"
 
 NEW_UUID=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1)
 mkdir /$BKP_FOLDER_NAME/$NEW_UUID/
-SOURCE_URL=$SOURCE_URL TARGET_URL=$TARGET_URL ./ide_lageamb/br/backup.sh $BKP_FOLDER_NAME/$NEW_UUID
+sh "$SCRIPT_DIR/backup.sh" "$BKP_FOLDER_NAME/$NEW_UUID"
 
 echo "-----------------------------------------------------"
 echo " 2. CHECK BACKUP.md5 $TARGET_URL"
@@ -71,10 +72,10 @@ if md5sum -c /$BKP_FOLDER_NAME/$NEW_UUID/$BKP_FILE_NAME.md5; then
 
     if md5sum -c /$BKP_FOLDER_NAME/$BKP_FILE_NAME.md5; then
         # The MD5 sum matched
-        ./manage.sh restore -l -n -f --backup-file /$BKP_FOLDER_NAME/$BKP_FILE_NAME.zip --recovery-file /$BKP_FOLDER_NAME/$NEW_UUID/$RECOVERY_FILE_NAME.zip
-        ./manage.sh migrate_baseurl -f --source-address=$SOURCE_URL --target-address=$TARGET_URL
-        ./manage.sh create_tile_layers
-        ./manage.sh set_all_datasets_metadata -d -i
+        python manage.py restore -l -n -f --backup-file "/$BKP_FOLDER_NAME/$BKP_FILE_NAME.zip" --recovery-file "/$BKP_FOLDER_NAME/$NEW_UUID/$RECOVERY_FILE_NAME.zip"
+        python manage.py migrate_baseurl -f --source-address="$SOURCE_URL" --target-address="$TARGET_URL"
+        python manage.py create_tile_layers
+        python manage.py set_all_datasets_metadata -d -i
     else
         # The MD5 sum didn't match
         echo "-----------------------------------------------------"
@@ -94,5 +95,5 @@ fi
 
 echo "-----------------------------------------------------"
 echo " - Original Backup of $TARGET_URL --> /$BKP_FOLDER_NAME/$NEW_UUID/"
-echo "FINISHED ide_lageamb RESTORE $(date)"
+echo "FINISHED ${PROJECT_NAME:-geonode} RESTORE $(date)"
 echo "-----------------------------------------------------"

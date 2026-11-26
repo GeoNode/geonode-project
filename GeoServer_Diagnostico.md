@@ -73,7 +73,7 @@ indisponível, mas não substitui a correção da conectividade, credenciais e
 permissões do PostgreSQL externo.
 
 Não altere senhas diretamente nos arquivos XML do volume
-`ide_lageamb-gsdatadir`; use a interface administrativa ou a API REST, com
+`${PROJECT_NAME}-gsdatadir`; use a interface administrativa ou a API REST, com
 backup do volume antes da alteração.
 
 O `.env.sample` permanece preservado como referência original; o ajuste foi

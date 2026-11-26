@@ -23,10 +23,10 @@ import os
 __version__ = (4, 2, 0, "dev", 0)
 
 
-default_app_config = "ide_lageamb.apps.AppConfig"
+default_app_config = "geonode_project.apps.AppConfig"
 
 
 def get_version():
-    import ide_lageamb.version
+    import geonode_project.version
 
-    return ide_lageamb.version.get_version(__version__)
+    return geonode_project.version.get_version(__version__)

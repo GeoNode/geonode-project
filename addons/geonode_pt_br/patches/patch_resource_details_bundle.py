@@ -9,6 +9,8 @@ fails if the expected upstream code is not found exactly once.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import re
 from pathlib import Path
 
 
@@ -19,8 +21,14 @@ REPLACEMENTS = (
         "gnLocalizeDefault=function(e,t){var n={"
         '"No abstract provided":"gnviewer.noAbstractProvided",'
         '"No information provided":"gnviewer.noInformationProvided"'
-        "}[e];return n?(0,se.kA)(t,n):e},"
+        "}[e],r=n&&t?(0,se.kA)(t,n):null;return r&&r!==n?r:e},"
         "he=function(e,t){if(Array.isArray(e))",
+    ),
+    (
+        '}(e,fe)),n?{value:(0,se.kA)(t,n)}:{}),r?{items:he(r,t)}:{})',
+        '}(e,fe)),n?{value:(0,se.kA)(t,n)}:'
+        'Object.prototype.hasOwnProperty.call(e,"value")?'
+        '{value:gnLocalizeDefault(e.value,t)}:{}),r?{items:he(r,t)}:{})',
     ),
     (
         "U=(0,C.R7)(f),F=",
@@ -45,6 +53,29 @@ REPLACEMENTS = (
 )
 
 
+def version_bundle_urls(path: Path) -> None:
+    """Give the patched chunk and its entrypoints a distinct browser URL."""
+    chunk_id = path.name.split(".", 1)[0]
+    revision = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    loader = re.compile(r'\[e\]\|\|e\)\+"\."\+([A-Za-z_$][\w$]*)\.h\(\)\+"\.chunk\.js"')
+    suffix = f"ptbr={revision}"
+    entrypoints = sorted(path.parent.glob("gn-*.js"))
+    if not entrypoints:
+        raise SystemExit("falha: nenhum ponto de entrada do MapStore encontrado")
+    for entrypoint in entrypoints:
+        text = entrypoint.read_text(encoding="utf-8")
+        versioned = f'+(e==={chunk_id}?"?{suffix}":"")'
+        if versioned in text:
+            continue
+        updated, count = loader.subn(lambda match: match[0] + versioned, text)
+        if count != 1:
+            raise SystemExit(f"falha: encontrado(s) {count} carregador(es) em {entrypoint.name}")
+        entrypoint.write_text(updated, encoding="utf-8")
+    version_file = path.parents[2] / "version.txt"
+    base_version = version_file.read_text(encoding="utf-8").strip().split("&ptbr=", 1)[0]
+    version_file.write_text(f"{base_version}&{suffix}", encoding="utf-8")
+
+
 def patch_bundle(package_root: Path) -> Path:
     dist = package_root / "static" / "mapstore" / "dist" / "js"
     candidates = []
@@ -53,7 +84,7 @@ def patch_bundle(package_root: Path) -> Path:
         text = path.read_text(encoding="utf-8")
         if all(old in text for old, _new in REPLACEMENTS):
             candidates.append((path, text))
-        elif text.count(MARKER) == 3 and all(
+        elif text.count(MARKER) == 4 and all(
             new in text for _old, new in REPLACEMENTS
         ):
             already_patched.append(path)
@@ -77,7 +108,7 @@ def patch_bundle(package_root: Path) -> Path:
             raise SystemExit(f"falha: trecho esperado {count} vezes em {path.name}")
         text = text.replace(old, new)
 
-    if text.count(MARKER) != 3:
+    if text.count(MARKER) != 4:
         raise SystemExit("falha: transformação incompleta do bundle")
     path.write_text(text, encoding="utf-8")
     return path
@@ -88,6 +119,7 @@ def main() -> None:
     parser.add_argument("package_root", type=Path)
     args = parser.parse_args()
     patched = patch_bundle(args.package_root)
+    version_bundle_urls(patched)
     print(f"OK: bundle de propriedades corrigido: {patched}")
 
 

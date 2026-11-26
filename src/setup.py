@@ -29,19 +29,19 @@ def read(*rnames):
 
 
 setup(
-    name="ide_lageamb",
+    name="geonode_project",
     version="0.0.1",
     author="",
     author_email="",
-    description="ide_lageamb, based on GeoNode",
+    description="geonode_project, based on GeoNode",
     # Full list of classifiers can be found at:
     # http://pypi.python.org/pypi?%3Aaction=list_classifiers
     classifiers=[
         "Development Status :: 1 - Planning",
     ],
     license="GPL",
-    keywords="ide_lageamb geonode django",
-    url="https://github.com/ide_lageamb/ide_lageamb",
+    keywords="geonode_project geonode django",
+    url="https://github.com/edsonflavio/geonode-project",
     packages=find_packages(),
     dependency_links=["git+https://github.com/GeoNode/geonode.git#egg=geonode"],
     include_package_data=True,

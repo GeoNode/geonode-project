@@ -17,9 +17,9 @@ Use `LANGUAGE_CODE=pt` no `.env` e mantenha `pt-br` na lista `LANGUAGES`. O GeoN
 
 ## Editar e publicar
 
-- `src/ide_lageamb/locale/pt_BR/LC_MESSAGES/` contém os catálogos gettext prioritários da aplicação. Use `django.po` para páginas renderizadas pelo servidor e `djangojs.po` para o JavaScript legado.
+- `src/geonode_project/locale/pt_BR/LC_MESSAGES/` contém os catálogos gettext prioritários da aplicação. Use `django.po` para páginas renderizadas pelo servidor e `djangojs.po` para o JavaScript legado.
 - `addons/geonode_pt_br/django/geonode/locale/pt_BR/LC_MESSAGES/` contém os catálogos instalados no pacote GeoNode. Traduções do cabeçalho e dos títulos renderizados pelo Django também estão no fragmento `addons/geonode_pt_br/patches/navbar-django.pt-BR.po`.
-- `addons/geonode_pt_br/mapstore/static/mapstore/{gn-translations,ms-translations}/data.pt-BR.json` contém as traduções usadas pelo cliente. A chave `messages.resourcesCatalog.geostoriesFilter` no catálogo `ms-translations` define o rótulo **Mapas Narrativos** em **Todos os Recursos**. Mantenha consistentes as cópias de estáticos em `src/ide_lageamb/static/mapstore/`.
+- `addons/geonode_pt_br/mapstore/static/mapstore/{gn-translations,ms-translations}/data.pt-BR.json` contém as traduções usadas pelo cliente. A chave `messages.resourcesCatalog.geostoriesFilter` no catálogo `ms-translations` define o rótulo **Mapas Narrativos** em **Todos os Recursos**. Mantenha consistentes as cópias de estáticos em `src/geonode_project/static/mapstore/`.
 
 Preserve identificadores, placeholders, plurais, expressões ICU, URLs e HTML ao editar. Instale GNU gettext na máquina de desenvolvimento para recompilar os arquivos `.mo`.
 
@@ -29,6 +29,8 @@ python3 scripts/translate_pt_br.py --compile
 docker compose build django
 docker compose up -d --no-build --wait django celery
 ```
+
+Ao publicar a correção do painel de propriedades, o build inclui uma revisão nas URLs dos scripts do MapStore. O navegador busca o bundle corrigido mesmo com a versão anterior armazenada em cache. Os textos padrão de resumo e informações suplementares são traduzidos na exibição. Os metadados gravados no dataset são preservados.
 
 O wrapper `scripts/translate_pt_br.sh` aceita os mesmos argumentos. Use `--update-env` para alinhar o idioma de um ambiente existente. `--source /caminho/LC_MESSAGES` importa explicitamente os quatro arquivos gettext de outro diretório para o catálogo da aplicação. `--compile` recompila os catálogos locais e do adicional no lugar.
 

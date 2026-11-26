@@ -1,7 +1,7 @@
 FROM geonode/geonode-base:latest-ubuntu-24.04@sha256:11d2602da6120dc764149ae74063755587960107fa407b0e1bbb77c8eac1767f
 LABEL GeoNode development team
 
-RUN mkdir -p /usr/src/ide_lageamb
+RUN mkdir -p /usr/src/geonode-project
 
 RUN apt-get update -y && apt-get install curl wget unzip gnupg2 locales -y
 
@@ -10,13 +10,13 @@ RUN sed -i -e 's/# C.UTF-8 UTF-8/C.UTF-8 UTF-8/' /etc/locale.gen && \
 ENV LC_ALL C.UTF-8
 ENV LANG C.UTF-8
 
-COPY src /usr/src/ide_lageamb/
-WORKDIR /usr/src/ide_lageamb
+COPY src /usr/src/geonode-project/
+WORKDIR /usr/src/geonode-project
 
 COPY src/wait-for-databases.sh /usr/bin/wait-for-databases
 RUN chmod +x /usr/bin/wait-for-databases
-RUN chmod +x /usr/src/ide_lageamb/tasks.py \
-    && chmod +x /usr/src/ide_lageamb/entrypoint.sh
+RUN chmod +x /usr/src/geonode-project/tasks.py \
+    && chmod +x /usr/src/geonode-project/entrypoint.sh
 
 COPY src/celery.sh /usr/bin/celery-commands
 RUN chmod +x /usr/bin/celery-commands

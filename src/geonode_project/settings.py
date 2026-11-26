@@ -6,7 +6,7 @@ from urllib.parse import urlparse, urlunparse
 from urllib.request import urlopen, Request
 # Load more settings from a file called local_settings.py if it exists
 try:
-    from ide_lageamb.local_settings import *
+    from .local_settings import *
 #    from geonode.local_settings import *
 except ImportError:
     from geonode.settings import *
@@ -14,13 +14,13 @@ except ImportError:
 #
 # General Django development settings
 #
-PROJECT_NAME = "ide_lageamb"
+PROJECT_NAME = os.getenv("PROJECT_NAME") or os.getenv("COMPOSE_PROJECT_NAME") or "geonode"
 
 # add trailing slash to site url. geoserver url will be relative to this
 if not SITEURL.endswith("/"):
     SITEURL = "{}/".format(SITEURL)
 
-SITENAME = os.getenv("SITENAME", "ide_lageamb")
+SITENAME = os.getenv("SITENAME", PROJECT_NAME)
 
 # Defines the directory that contains the settings file as the LOCAL_ROOT
 # It is used for relative settings elsewhere.
@@ -31,7 +31,7 @@ LOCALE_PATHS = (os.path.join(LOCAL_ROOT, "locale"),) + tuple(
     globals().get("LOCALE_PATHS", ())
 )
 
-WSGI_APPLICATION = "{}.wsgi.application".format(PROJECT_NAME)
+WSGI_APPLICATION = "geonode_project.wsgi.application"
 
 # Language code for this installation. All choices can be found here:
 # http://www.i18nguy.com/unicode/language-identifiers.html
