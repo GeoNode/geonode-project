@@ -76,5 +76,12 @@ Não altere senhas diretamente nos arquivos XML do volume
 `${PROJECT_NAME}-gsdatadir`; use a interface administrativa ou a API REST, com
 backup do volume antes da alteração.
 
-O `.env.sample` permanece preservado como referência original; o ajuste foi
-feito somente no `.env` de avaliação local.
+Os ajustes do teste de timeout foram aplicados ao `.env` de avaliação local.
+
+## Restauração de backup
+
+No teste isolado com GeoServer 2.28.5, o backup foi gerado e o checksum foi
+validado. A restauração chegou à etapa 11 de 11 e permaneceu em `STARTED` até
+o limite do teste. O log do GeoServer mostrou uma `NullPointerException` ao
+carregar a configuração WPS durante `FinalizeRestoreTasklet`, nas chamadas
+`onReset` e `onReload`. A restauração completa segue pendente de validação.

@@ -25,6 +25,6 @@ Para atualizar uma instalação existente, faça uma cópia do `.env`. Renomeie 
 ## Tradução e operação
 
 - [Tradução PT-BR](TRADUCAO-PT_BR.md) descreve os catálogos, a autoria e os procedimentos de compilação, publicação e auditoria.
-- [Diagnóstico do GeoServer](GeoServer_Diagnostico.md) documenta os timeouts de conexões PostGIS.
+- O diagnóstico do GeoServer documenta os timeouts de conexões PostGIS e o resultado do teste de restauração. [Diagnóstico do GeoServer](GeoServer_Diagnostico.md)
 - Para parar a instalação, execute `docker compose stop`. Os volumes do Compose persistem os dados entre inicializações.
 - Para gerar um backup em `/backup_restore`, execute `docker compose exec django sh geonode_project/br/backup.sh`. O script de restauração no mesmo diretório recebe `SOURCE_URL` e `TARGET_URL` via ambiente e usa o arquivo mais recente desse volume.
