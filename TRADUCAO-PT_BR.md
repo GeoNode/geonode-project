@@ -51,7 +51,7 @@ No projeto de destino, aplique as convenções de idioma acima, execute `python 
 
 ## Validar e auditar
 
-Em execução, confira `/pt-br/admin/`, o menu e o filtro de **Todos os Recursos**. Consulte o JSON em `/static/mapstore/ms-translations/data.pt-BR.json` para confirmar o conteúdo publicado pelo Nginx. Se o idioma estiver correto antes do login e diferente depois, confira se o perfil salva `pt` e se esse código está em `PROFILE_LANGUAGE_CHOICES`.
+Em execução, confira `/pt-br/admin/`, o menu e o filtro de **Todos os Recursos**. Abra as propriedades de um conjunto de dados sem resumo e confira os campos padrão e os controles de prévia. Consulte o JSON em `/static/mapstore/ms-translations/data.pt-BR.json` para confirmar o conteúdo publicado pelo Nginx. Se o idioma estiver correto antes do login e diferente depois, confira se o perfil salva `pt` e se esse código está em `PROFILE_LANGUAGE_CHOICES`.
 
 Para comparar as traduções com os arquivos ingleses do wheel correspondente, aponte `UPSTREAM` para o diretório `geonode_mapstore_client/static/mapstore` de uma instalação com a mesma versão:
 
@@ -68,6 +68,6 @@ python3 "$OVERLAY/tools/audit_i18n.py" \
   --output /tmp/geonode-i18n-audit.json
 ```
 
-O relatório lista lacunas, entradas iguais ao inglês e chaves obsoletas. Contra os catálogos do wheel 5.1.0, a auditoria encontrou 144 chaves ausentes no catálogo do cliente GeoNode e 230 no catálogo do MapStore, com zero divergências de placeholders nas chaves compartilhadas. O validador retorna erro enquanto houver lacunas.
+O relatório lista lacunas, entradas iguais ao inglês e chaves obsoletas. Contra os catálogos do wheel 5.1.0, a auditoria encontrou 142 chaves ausentes no catálogo do cliente GeoNode e 230 no catálogo do MapStore, com zero divergências de placeholders nas chaves compartilhadas. O validador retorna erro enquanto houver lacunas.
 
 `draft_translate_deepl.py --help` descreve a geração opcional de rascunhos para revisão humana, com `DEEPL_API_KEY` no ambiente.
