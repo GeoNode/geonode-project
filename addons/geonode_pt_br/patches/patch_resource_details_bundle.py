@@ -52,22 +52,52 @@ REPLACEMENTS = (
     ),
 )
 
+PERMISSION_REPLACEMENT = (
+    'createElement(f.Ay,{clearable:v,disabled:u||(null==s?void 0:s.length)<2,'
+    'options:s.map(function(e){var t=e.value,r=e.labelId,n=e.label;'
+    'return{value:t,label:n?o().createElement("span",null,n):o().createElement(a.A,{msgId:r})}})',
+    'createElement(f.Ay,{clearable:v,disabled:u||(null==s?void 0:s.length)<2,'
+    'placeholder:o().createElement(a.A,{msgId:"queryform.comboField.default_placeholder"}),'
+    'options:s.map(function(e){var t=e.value,r=e.labelId,n=e.label;'
+    'return{value:t,label:n&&!(n==="view"&&r==="gnviewer.viewPermission")?'
+    'o().createElement("span",null,n):o().createElement(a.A,{msgId:r})}})',
+)
+
+UPLOAD_DATE_REPLACEMENT = (
+    's()(e.created).format("MMMM Do YYYY, h:mm:ss a")',
+    's()(e.created).format(/^pt(?:-|$)/i.test(s().locale())'
+    '?"D [de] MMMM [de] YYYY, h:mm:ss a":"MMMM Do YYYY, h:mm:ss a")',
+)
+
+ENTRYPOINT_REPLACEMENTS = (PERMISSION_REPLACEMENT, UPLOAD_DATE_REPLACEMENT)
+
 
 def version_bundle_urls(path: Path) -> None:
     """Give the patched chunk and its entrypoints a distinct browser URL."""
     chunk_id = path.name.split(".", 1)[0]
-    revision = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
-    loader = re.compile(r'\[e\]\|\|e\)\+"\."\+([A-Za-z_$][\w$]*)\.h\(\)\+"\.chunk\.js"')
+    catalog = path.parents[2] / "gn-translations" / "data.pt-BR.json"
+    digest = hashlib.sha256(path.read_bytes())
+    for _old, new in ENTRYPOINT_REPLACEMENTS:
+        digest.update(new.encode("utf-8"))
+    digest.update(catalog.read_bytes())
+    revision = digest.hexdigest()[:12]
+    loader = re.compile(
+        r'(\[e\]\|\|e\)\+"\."\+[A-Za-z_$][\w$]*\.h\(\)\+"\.chunk\.js")'
+        rf'(?:\+\(e==={chunk_id}\?"\?ptbr=[0-9a-f]{{12}}":""\))?'
+    )
     suffix = f"ptbr={revision}"
     entrypoints = sorted(path.parent.glob("gn-*.js"))
     if not entrypoints:
         raise SystemExit("falha: nenhum ponto de entrada do MapStore encontrado")
     for entrypoint in entrypoints:
         text = entrypoint.read_text(encoding="utf-8")
+        for old, new in ENTRYPOINT_REPLACEMENTS:
+            if text.count(old) == 1:
+                text = text.replace(old, new)
+            elif text.count(new) != 1:
+                raise SystemExit(f"falha: trecho esperado ausente ou duplicado em {entrypoint.name}: {old}")
         versioned = f'+(e==={chunk_id}?"?{suffix}":"")'
-        if versioned in text:
-            continue
-        updated, count = loader.subn(lambda match: match[0] + versioned, text)
+        updated, count = loader.subn(lambda match: match[1] + versioned, text)
         if count != 1:
             raise SystemExit(f"falha: encontrado(s) {count} carregador(es) em {entrypoint.name}")
         entrypoint.write_text(updated, encoding="utf-8")

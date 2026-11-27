@@ -1,6 +1,16 @@
 {
     "locale": "pt-BR",
     "messages": {
+        "metadata": {
+            "error": {
+                "must match exactly one schema in oneOf": "Selecione um dos valores disponíveis",
+                "must be string": "O valor deve ser um texto",
+                "must be object": "O valor deve ser um objeto",
+                "must NOT have fewer than 1 items": "Selecione pelo menos um item",
+                "must match format \"uri\"": "Insira um URI válido",
+                "must have required property": "Este campo é obrigatório"
+            }
+        },
         "geostory": {
             "geoNode": "GeoNode"
         },
@@ -168,10 +178,22 @@
             "exportData": "Exportar Dados",
             "editInfo": "Alterar Informações",
             "editMetadata": "Alterar Metadados",
+            "fillMetadata": "Preencher metadados",
             "editStyle": "Alterar Estilo",
             "editData": "Alterar Dados",
             "view": "Visualizar",
             "viewMetadata": "Visualizar Metadados",
+            "metadataFor": "Metadados:",
+            "metadataNotFound": "Metadados não encontrados para o recurso selecionado",
+            "filterMetadata": "Filtrar por nome...",
+            "noMetadataFound": "Nenhum metadado encontrado...",
+            "metadataGroupTitle": "Geral",
+            "typeText": "Digite o texto em {lang}...",
+            "metadataUpdateTitle": "Metadados",
+            "metadataUpdateError": "Não foi possível atualizar os metadados",
+            "metadataUpdateSuccess": "Metadados atualizados com sucesso",
+            "metadataUpdatePartialSuccess": "Os metadados foram atualizados parcialmente",
+            "metadataUpdateFailure": "Falha ao atualizar os metadados",
             "viewData": "Visualizar Dados",
             "viewInfo": "Visualizar Informações",
             "backToDataset": "< Voltar para o conjunto de dados",
@@ -358,7 +380,7 @@
             },
             "sourceType": "Origem",
             "locations": "Localização",
-            "boundingBox": "Retângulo envoltório (WGS84)",
+            "boundingBox": "Retângulo envolvente (WGS84)",
             "center": "Centro (WGS84)",
             "minLat": "Min Lat",
             "minLon": "Min Lon",
@@ -406,7 +428,11 @@
             },
             "allResources": "Todos os Recursos",
             "assets": "Ativos",
+            "dragDropAsset": "Arraste e solte os arquivos aqui <br/> ou",
+            "browseFile": "Procurar arquivos",
+            "supportedFileTypes": "Tipos de arquivo compatíveis",
             "settings": "Configurações",
+            "publishing": "Publicação",
             "resourceManagement": "Gerenciamento de recursos",
             "preserveUploadedMetadata": "Preservar os metadados carregados",
             "approveResource": "Aprovado",
@@ -442,6 +468,10 @@
             "errorCloningTitle": "Não é possível clonar o recurso",
             "errorDeletingTitle": "Não é possível excluir o recurso",
             "errorOperationTitle": "Ocorreu um erro ao realizar a operação"
+        },
+        "resourcesCatalog": {
+            "anonymous": "Qualquer um",
+            "registered-members": "Membros registrados"
         },
         "print": {
             "outputFormat": "Formato de Saída",
