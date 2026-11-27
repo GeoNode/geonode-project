@@ -59,10 +59,7 @@
             "people": "Pessoas",
             "groups": "Grupos",
             "group": "Grupo",
-<<<<<<< HEAD
-	    "noAssets": "Sem Ativos Disponíveis",
-=======
->>>>>>> refs/remotes/origin/5.1.x-pt-br
+            "noAssets": "Sem Ativos Disponíveis",
             "options": "Opções",
             "groupsCategories": "Categorias de Grupo",
             "view": "Ver",
