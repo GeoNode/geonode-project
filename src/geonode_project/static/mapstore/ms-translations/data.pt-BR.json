@@ -1169,7 +1169,7 @@
         "load_config_exception": "Erro ao carregar configuração"
       },
       "comboField": {
-        "default_placeholder": "Selecionar...",
+        "default_placeholder": "Selecione",
         "drop_down": "Abrir menu suspenso"
       },
       "form": {
