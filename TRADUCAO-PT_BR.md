@@ -4,7 +4,7 @@ Responsável pela revisão brasileira — **Edson Flavio de Souza** (`edson.flav
 
 ## Instalação
 
-Siga a [instalação do projeto](README.md). O ambiente gerado de `.env.sample` já habilita português brasileiro. O Dockerfile instala os catálogos no ambiente Python, mescla o fragmento do cabeçalho e aplica a correção de propriedades ao bundle do MapStore Client 5.1.0. O Django executa `collectstatic` na inicialização e o Nginx publica o volume de estáticos.
+Siga a [instalação do projeto](README.md). O ambiente gerado de `.env.sample` já habilita português brasileiro. O Dockerfile instala os catálogos no ambiente Python, mescla o fragmento do cabeçalho e aplica a correção de propriedades ao bundle do MapStore Client 5.1.1. O Django executa `collectstatic` na inicialização e o Nginx publica o volume de estáticos.
 
 | Camada | Código | Uso |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ O wrapper `scripts/translate_pt_br.sh` aceita os mesmos argumentos. Use `--updat
 
 ## Instalar em outro projeto GeoNode 5.1.x
 
-Para uma instalação Python com GeoNode e GeoNode MapStore Client 5.1.0, ative o ambiente do projeto de destino e informe o diretório que contém os dois pacotes:
+Para uma instalação Python com GeoNode e GeoNode MapStore Client 5.1.1, ative o ambiente do projeto de destino e informe o diretório que contém os dois pacotes:
 
 ```bash
 OVERLAY=addons/geonode_pt_br
@@ -44,10 +44,10 @@ SITE_PACKAGES="$(python -c 'import geonode; from pathlib import Path; print(Path
 python3 "$OVERLAY/tools/install_overlay.py" "$SITE_PACKAGES" --dry-run
 python3 "$OVERLAY/tools/install_overlay.py" "$SITE_PACKAGES"
 python3 "$OVERLAY/patches/merge_navbar_django_catalog.py" "$SITE_PACKAGES/geonode/locale/pt_BR/LC_MESSAGES"
-python3 "$OVERLAY/patches/patch_resource_details_bundle.py" "$SITE_PACKAGES/geonode_mapstore_client"
+python3 src/patch_mapstore_511.py "$SITE_PACKAGES/geonode_mapstore_client" "$OVERLAY/patches"
 ```
 
-No projeto de destino, aplique as convenções de idioma acima, execute `python manage.py collectstatic --noinput` e reinicie os processos web. O patch de propriedades valida as assinaturas do bundle distribuído no wheel 5.1.0. Para outra revisão da série, confira as assinaturas antes de publicar.
+No projeto de destino, aplique as convenções de idioma acima, execute `python manage.py collectstatic --noinput` e reinicie os processos web. O patch de propriedades valida as assinaturas do bundle distribuído no wheel 5.1.1. Para outra revisão da série, confira as assinaturas antes de publicar.
 
 ## Validar e auditar
 
