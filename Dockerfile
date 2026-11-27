@@ -33,8 +33,8 @@ RUN SITE_PACKAGES="$(python -c 'import site; print(site.getsitepackages()[0])')"
     python /opt/geonode_pt_br/tools/install_overlay.py "$SITE_PACKAGES" --series 5.1.x && \
     python /opt/geonode_pt_br/patches/merge_navbar_django_catalog.py \
         "$SITE_PACKAGES/geonode/locale/pt_BR/LC_MESSAGES" && \
-    python /opt/geonode_pt_br/patches/patch_resource_details_bundle.py \
-        "$SITE_PACKAGES/geonode_mapstore_client"
+    python /usr/src/geonode-project/patch_mapstore_511.py \
+        "$SITE_PACKAGES/geonode_mapstore_client" /opt/geonode_pt_br/patches
 
 RUN apt-get autoremove --purge &&\
     apt-get clean &&\

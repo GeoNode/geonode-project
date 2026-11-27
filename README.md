@@ -1,6 +1,6 @@
 # GeoNode Project 5.1.x em português brasileiro
 
-Distribuição do GeoNode Project mantida pela IDE LAGEAMB, com GeoNode e GeoNode MapStore Client fixados em 5.1.0. A branch de distribuição é `5.1.x-pt-br`. [Fork no GitHub](https://github.com/edsonflavio/geonode-project) · [GeoNode Project oficial](https://github.com/GeoNode/geonode-project)
+Distribuição do GeoNode Project mantida pela IDE LAGEAMB, com GeoNode e GeoNode MapStore Client fixados em 5.1.1. A branch de distribuição é `5.1.x-pt-br`. [Fork no GitHub](https://github.com/edsonflavio/geonode-project) · [GeoNode Project oficial](https://github.com/GeoNode/geonode-project)
 
 ## Iniciar uma instalação
 
