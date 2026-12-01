@@ -1,0 +1,22 @@
+diff --git a/geonode/locale/pt_BR/LC_MESSAGES/django.po b/geonode/locale/pt_BR/LC_MESSAGES/django.po
+--- a/geonode/locale/pt_BR/LC_MESSAGES/django.po
++++ b/geonode/locale/pt_BR/LC_MESSAGES/django.po
+@@ -6225,5 +6225,18 @@
+ msgid "JSON encoded keyword arguments (Example: {\"argument\": \"value\"})"
+ msgstr "Argumentos de palavra-chave codificados em JSON (Exemplo: {\"argumento\": \"valor\"})"
+ 
++#: geonode-mapstore-client/snippets/brand_navbar_default_left_menu_items.html:5
++msgid "All resources"
++msgstr "Todos os Recursos"
++
++#: geonode-mapstore-client/pages/all.html:6
++#: geonode-mapstore-client/pages/all.html:18
++msgid "All Resources"
++msgstr "Todos os Recursos"
++
++#: geonode-mapstore-client/snippets/brand_navbar_default_left_menu_items.html:31
++msgid "Dashboards"
++msgstr "Painéis Estatísticos"
++
+ #~ msgid "Layer name"
+ #~ msgstr "Nome da Camada"

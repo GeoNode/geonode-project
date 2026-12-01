@@ -14,14 +14,14 @@
 #     Target Server URL, the one which must be synched.
 #
 # e.g.:
-#  docker exec -it django4geonode_project sh -c 'SOURCE_URL=$SOURCE_URL TARGET_URL=$TARGET_URL ./geonode_project/br/restore.sh $BKP_FOLDER_NAME'
+#  docker compose exec django sh geonode_project/br/restore.sh
 # ##########################################################
 
 # Exit script in case of error
 set -e
 
 echo "-----------------------------------------------------"
-echo "STARTING project RESTORE $(date)"
+echo "STARTING ${PROJECT_NAME:-geonode} RESTORE $(date)"
 echo "-----------------------------------------------------"
 
 if [ "$1" != "" ]; then
@@ -41,7 +41,8 @@ else
     echo "$SOURCE_URL --> $TARGET_URL"
 fi
 
-cd /usr/src/project/
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+cd "$SCRIPT_DIR/../.."
 
 echo "-----------------------------------------------------"
 echo " 1. BACKUP $TARGET_URL"
@@ -49,7 +50,7 @@ echo "-----------------------------------------------------"
 
 NEW_UUID=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1)
 mkdir /$BKP_FOLDER_NAME/$NEW_UUID/
-SOURCE_URL=$SOURCE_URL TARGET_URL=$TARGET_URL ./geonode_project/br/backup.sh $BKP_FOLDER_NAME/$NEW_UUID
+sh "$SCRIPT_DIR/backup.sh" "$BKP_FOLDER_NAME/$NEW_UUID"
 
 echo "-----------------------------------------------------"
 echo " 2. CHECK BACKUP.md5 $TARGET_URL"
@@ -71,28 +72,10 @@ if md5sum -c /$BKP_FOLDER_NAME/$NEW_UUID/$BKP_FILE_NAME.md5; then
 
     if md5sum -c /$BKP_FOLDER_NAME/$BKP_FILE_NAME.md5; then
         # The MD5 sum matched
-        django-admin restore -l -n -f --backup-file /$BKP_FOLDER_NAME/$BKP_FILE_NAME.zip --recovery-file /$BKP_FOLDER_NAME/$NEW_UUID/$RECOVERY_FILE_NAME.zip
-        django-admin migrate_baseurl -f --source-address=$SOURCE_URL --target-address=$TARGET_URL
-        django-admin gwc create --force
-        django-admin set_all_datasets_metadata -d -i
-        echo "-----------------------------------------------------"
-        echo " Fixup GeoServer styles"
-        echo "-----------------------------------------------------"
-        XML_FILE="/geoserver_data/data/workspaces/geonode/workspace.xml"
-        ID_VALUE=$(sed -n 's|.*<id>\(.*\)</id>.*|\1|p' "$XML_FILE")
-        find /geoserver_data/data/workspaces/geonode/styles -type f -name "*.xml" -exec sed -i "s|<name>geonode</name>|<id>$ID_VALUE</id>|g" {} +
-        echo " GeoServer reloading catalog"
-        curl -w "%{http_code}\n" -u $GEOSERVER_ADMIN_USER:$GEOSERVER_ADMIN_PASSWORD -X POST "http://geoserver:8080/geoserver/rest/reload"
-        echo "-----------------------------------------------------"
-        echo " Geoserver Styles fixup completed"
-        echo "-----------------------------------------------------"
-        echo "-----------------------------------------------------"
-        echo " Cleanup memcached"
-        echo "-----------------------------------------------------"
-        echo "flush_all" | nc -q 1 memcached 11211
-        echo "-----------------------------------------------------"
-        echo "Cache cleanup done"
-        echo "-----------------------------------------------------"
+        python manage.py restore -l -n -f --backup-file "/$BKP_FOLDER_NAME/$BKP_FILE_NAME.zip" --recovery-file "/$BKP_FOLDER_NAME/$NEW_UUID/$RECOVERY_FILE_NAME.zip"
+        python manage.py migrate_baseurl -f --source-address="$SOURCE_URL" --target-address="$TARGET_URL"
+        python manage.py create_tile_layers
+        python manage.py set_all_datasets_metadata -d -i
     else
         # The MD5 sum didn't match
         echo "-----------------------------------------------------"
@@ -112,5 +95,5 @@ fi
 
 echo "-----------------------------------------------------"
 echo " - Original Backup of $TARGET_URL --> /$BKP_FOLDER_NAME/$NEW_UUID/"
-echo "FINISHED project RESTORE $(date)"
+echo "FINISHED ${PROJECT_NAME:-geonode} RESTORE $(date)"
 echo "-----------------------------------------------------"

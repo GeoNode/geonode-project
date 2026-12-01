@@ -60,7 +60,7 @@ def generate_env_file(args):
         raise Exception("With HTTPS enabled, the email parameter is required")
 
     _sample_file = None
-    with open(args.sample_file, "r+") as sample_file:
+    with open(args.sample_file) as sample_file:
         _sample_file = sample_file.read()
 
     if not _sample_file:
@@ -78,6 +78,11 @@ def generate_env_file(args):
             for key, val in vars(args).items()
             if key not in _config
         }
+        if not re.fullmatch(r"[a-z][a-z0-9_]{0,57}", _vals_to_replace["project_name"]):
+            raise SystemExit(
+                "PROJECT_NAME deve começar com uma letra minúscula e ter até 58 "
+                "caracteres minúsculos, dígitos ou sublinhados."
+            )
         tcp = (
             "https"
             if ast.literal_eval(f"{_jsfile.get('https', args.https)}".capitalize())
@@ -137,6 +142,11 @@ if __name__ == "__main__":
         description="Tool for generate environment file automatically. The information can be passed or via CLI or via JSON file ( --file /path/env.json)",
         usage="python create-envfile.py localhost -f /path/to/json/file.json",
         allow_abbrev=False
+    )
+    parser.add_argument(
+        "--project-name",
+        default="geonode",
+        help="Nome da instalação (PROJECT_NAME), padrão geonode.",
     )
     parser.add_argument(
         "--noinput",

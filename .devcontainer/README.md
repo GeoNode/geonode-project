@@ -10,7 +10,7 @@ cd ./.devcontainer
 ./docker.sh up -d
 ```
 
-`docker.sh` is a thin wrapper that loads `../.env` and runs `docker compose` with both the base `docker-compose.yml` and this folder's override.
+`docker.sh` is a thin wrapper that passes `../.env` to `docker compose` with both the base `docker-compose.yml` and this folder's override.
 
 Then, in VS Code, open the Command Palette (`Ctrl+Shift+P`, or `Ctrl+P` and type `>`) and run **Dev Containers: Reopen in Container** to attach the editor to the running container.
 
